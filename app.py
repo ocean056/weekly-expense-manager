@@ -295,4 +295,4 @@ if __name__ == "__main__":
     init_db()
     print("資料庫已準備完成！")
     print("請在瀏覽器開啟：http://127.0.0.1:5000")
-    app.run(debug=True)
+    app.run(debug=False)
