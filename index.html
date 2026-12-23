@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每週花費紀錄與預算管理系統</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>每週花費紀錄與預算管理系統</h1>
+
+        <nav class="nav-buttons">
+            <button id="showRecord" class="nav-btn active">每日記帳</button>
+            <button id="showStats" class="nav-btn">統計分析</button>
+        </nav>
+
+        <!-- 每日記帳 -->
+        <section id="recordSection">
+            <h2>每日記帳</h2>
+
+            <form id="expenseForm">
+                <label for="date">日期</label>
+                <input type="date" id="date" required>
+
+                <label>消費時間</label>
+                <input type="hidden" id="time">
+
+                <div id="timeWheel" class="time-wheel"
+                     role="spinbutton" tabindex="0"
+                     aria-label="消費時間"
+                     aria-valuemin="0" aria-valuemax="23"
+                     aria-valuenow="0">
+                    <div id="timePrev" class="time-wheel-item side"></div>
+                    <div id="timeCurrent" class="time-wheel-item selected"></div>
+                    <div id="timeNext" class="time-wheel-item side"></div>
+                </div>
+
+                <p class="field-hint time-hint">
+                    使用滑鼠滾輪上下轉動選擇小時，也可以使用鍵盤上下鍵。
+                </p>
+
+                <label for="amount">金額</label>
+                <input type="number" id="amount" min="1" step="1"
+                       placeholder="請輸入金額" required>
+
+                <label for="note">備註</label>
+                <input type="text" id="note" placeholder="例如：午餐">
+
+                <div class="form-buttons">
+                    <button type="submit" id="submitBtn" class="save-btn">
+                        新增紀錄
+                    </button>
+                    <button type="button" id="cancelEdit" class="cancel-btn" hidden>
+                        取消修改
+                    </button>
+                </div>
+            </form>
+
+            <div class="summary">
+                <p>今日花費：$<span id="todayTotal">0</span></p>
+                <p>本週花費：$<span id="total">0</span></p>
+                <p>每日平均：$<span id="average">0</span></p>
+            </div>
+
+            <h3>消費紀錄</h3>
+            <div id="expenseList"></div>
+        </section>
+
+        <!-- 統計分析 -->
+        <section id="statsSection" hidden>
+            <h2>統計分析</h2>
+
+            <label for="statsDate">選擇統計日期</label>
+            <input type="date" id="statsDate">
+
+            <p class="field-hint date-hint">
+                選擇日期後，會顯示該日期的消費，以及所屬週和月份的統計。
+            </p>
+
+            <div class="stats-grid">
+                <div class="stats-card">
+                    <h3>
+                        本週統計
+                        <small id="weekRangeLabel" class="period-label"></small>
+                    </h3>
+                    <p>總花費：$<span id="weekTotal">0</span></p>
+                    <p>每日平均：$<span id="weekAverage">0</span></p>
+                </div>
+
+                <div class="stats-card">
+                    <h3>
+                        本月統計
+                        <small id="monthRangeLabel" class="period-label"></small>
+                    </h3>
+                    <p>總花費：$<span id="monthTotal">0</span></p>
+                    <p>每日平均：$<span id="monthAverage">0</span></p>
+                </div>
+            </div>
+
+            <!-- 當日消費明細 -->
+            <h3>
+                當日消費明細
+                <small id="dailyDateLabel" class="period-label"></small>
+            </h3>
+
+            <p id="dailySummary" class="daily-summary">
+                當日總花費：$0｜消費次數：0 次
+            </p>
+
+            <p id="dailyChartHint" class="field-hint" hidden>
+                點選不同顏色的長條，可以前往該筆消費紀錄。
+            </p>
+
+            <div id="dailyChartWrap" class="daily-chart-wrap">
+                <div id="dailyChart"></div>
+            </div>
+
+            <div id="dailyNotes" class="daily-notes" hidden>
+                <div class="daily-notes-title">消費備註</div>
+                <div id="dailyNotesList" class="daily-notes-list"></div>
+            </div>
+
+            <p id="dailyChartEmpty" class="empty-message" hidden>
+                這一天尚無消費紀錄，各時段花費皆為 0 元。
+            </p>
+
+            <h3>星期別花費</h3>
+            <canvas id="weekdayChart"></canvas>
+
+            <h3>24 小時消費分析</h3>
+            <canvas id="hourChart"></canvas>
+
+            <h3>每週花費趨勢</h3>
+            <canvas id="weekChart"></canvas>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

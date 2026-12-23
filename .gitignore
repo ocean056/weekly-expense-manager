@@ -1,0 +1,21 @@
+# Python 暫存檔
+__pycache__/
+*.pyc
+*.pyo
+
+# Python 虛擬環境
+.venv/
+venv/
+env/
+
+# 個人環境設定
+.env
+
+# 資料庫及個人紀錄
+*.db
+*.sqlite
+*.sqlite3
+
+# 系統檔案
+.DS_Store
+Thumbs.db
